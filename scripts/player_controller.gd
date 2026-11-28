@@ -12,7 +12,6 @@ class_name Player extends CharacterBody3D
 @export var empty_hands: Texture2D
 @export var pickaxe: Texture2D
 @export var axe: Texture2D
-@export var anim_cancelable: bool = true
 @export var hitsounds: Dictionary[String, AudioStream]
 
 var held_item: HeldItem = HeldItem.Hand
@@ -21,6 +20,7 @@ enum HeldItem {Hand, Pickaxe, Axe}
 
 var jumping: bool = false
 var mouse_captured: bool = false
+var anim_cancelable: bool = true
 
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
