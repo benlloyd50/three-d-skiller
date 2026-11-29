@@ -10,14 +10,18 @@ class_name Player extends CharacterBody3D
 @export_range(0.1, 10.0, 0.1) var bob_rate: float = 3.0
 
 @export var empty_hands: Texture2D
+@export var hand_feel: Texture2D
 @export var pickaxe: Texture2D
 @export var axe: Texture2D
+
 @export var hitsounds: Dictionary[String, AudioStream]
 @export var interact_state = InteractionState.new()
+@export var crosshair: TextureRect
 
 var jumping: bool = false
+var feeling: bool = false
 var mouse_captured: bool = false
-var anim_cancelable: bool = true
+@export var anim_cancelable: bool = true
 
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
@@ -59,18 +63,59 @@ func _unhandled_input(event: InputEvent) -> void:
         interact_state.held_item = InteractionState.HeldItem.Hand
         anim_player.play("idle")
     if Input.is_key_pressed(KEY_2):
+        feeling = false
         interact_state.held_item = InteractionState.HeldItem.Pickaxe
         anim_cancelable = false
         anim_player.play("pullout_pick")
     if Input.is_key_pressed(KEY_3):
+        feeling = false
         interact_state.held_item = InteractionState.HeldItem.Axe
         anim_cancelable = false
         anim_player.play("pullout_axe")
 
+    if Input.is_action_just_pressed(&"feel") and interact_state.held_item == InteractionState.HeldItem.Hand:
+        anim_cancelable = false
+        feeling = true
+        anim_player.play("feel")
+    if Input.is_action_just_released(&"feel"):
+        feeling = false
+        anim_player.play("idle")
+
 func _process(_delta: float) -> void:
+    if feeling:
+        _check_feel_entity()
+
     _update_held_item(interact_state.held_item)
 
+var last_felt_node: Node3D # nullable
+
+func _check_feel_entity() -> void:
+    var hit = hitcast.get_collider()
+    if !hit:
+        last_felt_node = null
+        return
+
+    if hit.has_method("ev_interact"):
+        interact_state.is_feeling = true
+        hit.ev_interact(interact_state)
+
+    # looking for the interactable script
+    var script = hit.get_script()
+    if !script:
+        return
+
+    var parent: Node3D = hit.get("parent")
+    if parent:
+        last_felt_node = parent
+        print("feeling ", parent.name)
+    else:
+        print("feeling unknown")
+
+
 func _update_held_item(new_item: InteractionState.HeldItem) -> void:
+    if feeling:
+        return
+
     match new_item:
         InteractionState.HeldItem.Axe:
             hand.texture = axe
@@ -121,6 +166,7 @@ func attack(_delta: float, held_item: InteractionState.HeldItem) -> void:
         anim_cancelable = false
         print("Hit a ", obj.name)
         if obj.has_method("ev_interact"):
+            interact_state.is_feeling = false
             obj.ev_interact(interact_state)
         else:
             print("The obj.name has no method to handle being hit.")

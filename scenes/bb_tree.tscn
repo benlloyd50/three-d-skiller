@@ -21,7 +21,7 @@ streams_count = 2
 stream_0/stream = ExtResource("4_sj6qh")
 stream_1/stream = ExtResource("5_5vk71")
 
-[node name="BbTree" type="Node3D" unique_id=291180481]
+[node name="Oak Tree" type="Node3D" unique_id=291180481]
 
 [node name="Pivot" type="Node3D" parent="." unique_id=1374393075]
 transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
@@ -39,10 +39,10 @@ pixel_size = 0.35
 texture_filter = 0
 texture = ExtResource("2_l4o16")
 
-[node name="Tree" type="RigidBody3D" parent="Pivot" unique_id=15042503 node_paths=PackedStringArray("despawn_on_death", "onhit_sound")]
+[node name="Tree" type="RigidBody3D" parent="Pivot" unique_id=15042503 node_paths=PackedStringArray("parent", "onhit_sound")]
 script = ExtResource("3_sj6qh")
 interact_type = 1
-despawn_on_death = NodePath("../..")
+parent = NodePath("../..")
 onhit_sound = NodePath("../tree_sounds")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Pivot/Tree" unique_id=467967866]

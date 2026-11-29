@@ -5,5 +5,6 @@ extends Resource
 @export var damage: int
 @export var name: String
 @export var held_item: HeldItem
+@export var is_feeling: bool
 
 enum HeldItem {Hand, Pickaxe, Axe}

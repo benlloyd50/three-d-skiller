@@ -1,11 +1,12 @@
+class_name Interactable
 extends Node
 
 enum InteractType {PassiveAnimal, StaticBreakable}
 
 @export var interact_type: InteractType
 @export var health: int = 10;
-# the thing that should be destroyed upon death, the parent node
-@export var despawn_on_death: Node3D
+# the thing that should be destroyed upon death, the parent node, the name is derived from this node and it's children will be checked for child behaviors
+@export var parent: Node3D
 @export var onhit_sound: AudioStreamPlayer3D
 # no pet sound = not pettable
 @export var onpet_sound: AudioStreamPlayer3D
@@ -27,8 +28,13 @@ func _ready() -> void:
 func ev_interact(i: InteractionState) -> void:
     match interact_type:
         InteractType.PassiveAnimal:
-            ev_pet(i.name)
+            if i.is_feeling:
+                ev_pet(i.name)
+            else:
+                ev_attack_hit(i.damage)
         InteractType.StaticBreakable:
+            if i.is_feeling:
+                return
             ev_attack_hit(i.damage)
 
 
@@ -55,7 +61,11 @@ func ev_pet(who: String) -> void:
     else:
         relationships.set(who, 1)
 
-    onpet_sound.play()
+    if relationships[who] >= 1000 and relationships[who] <= 1003:
+        print(parent.name, " really likes you")
+
+    if !onpet_sound.playing:
+        onpet_sound.play()
 
 
 func _on_final_blow() -> void:
@@ -68,5 +78,5 @@ func _on_final_blow() -> void:
         _on_cleanup_after()
 
 func _on_cleanup_after() -> void:
-    if despawn_on_death:
-        despawn_on_death.queue_free()
+    if parent:
+        parent.queue_free()
