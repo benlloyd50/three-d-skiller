@@ -77,7 +77,7 @@ func _unhandled_input(event: InputEvent) -> void:
         anim_cancelable = false
         feeling = true
         anim_player.play("feel")
-    if Input.is_action_just_released(&"feel"):
+    if Input.is_action_just_released(&"feel") and interact_state.held_item == InteractionState.HeldItem.Hand:
         feeling = false
         anim_player.play("idle")
 
