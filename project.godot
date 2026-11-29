@@ -19,6 +19,10 @@ run/main_scene="uid://clmeanii24e5s"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[debug]
+
+gdscript/warnings/shadowed_variable=0
+
 [display]
 
 window/size/viewport_width=1280
