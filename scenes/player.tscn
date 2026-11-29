@@ -8,11 +8,19 @@
 [ext_resource type="Texture2D" uid="uid://0x06b1rl668f" path="res://art/hand_large_axe_anims.png" id="4_oprun"]
 [ext_resource type="AudioStream" uid="uid://hfkta2wt8fcb" path="res://audio/hit2.ogg" id="5_3v2ag"]
 [ext_resource type="AudioStream" uid="uid://d1vmofxrpb4ce" path="res://audio/hit_pick.ogg" id="6_jej6c"]
+[ext_resource type="Script" uid="uid://dxt32twm5yhvj" path="res://scripts/resources/interaction_state.gd" id="7_oprun"]
 [ext_resource type="AudioStream" uid="uid://cvwq1832iydi8" path="res://audio/dirt1.ogg" id="8_jej6c"]
 [ext_resource type="AudioStream" uid="uid://blllfpusg3w10" path="res://audio/dirt2.ogg" id="9_f1ej7"]
 [ext_resource type="AudioStream" uid="uid://bhjvb0w4dxlsd" path="res://audio/dirt3.ogg" id="10_oprun"]
 [ext_resource type="AudioStream" uid="uid://dq7hbcxqdm1r1" path="res://audio/dirt4.ogg" id="11_a8ls1"]
 [ext_resource type="AudioStream" uid="uid://d0hwhupeqyvkr" path="res://audio/pullout_tool.ogg" id="13_f1ej7"]
+[ext_resource type="Script" uid="uid://bug0axoeykngj" path="res://scripts/crosshair.gd" id="14_f1ej7"]
+
+[sub_resource type="Resource" id="Resource_f1ej7"]
+script = ExtResource("7_oprun")
+damage = 2
+name = "ed"
+metadata/_custom_type_script = "uid://dxt32twm5yhvj"
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4flbx"]
 albedo_color = Color(1, 0.637, 0.00999999, 1)
@@ -617,6 +625,7 @@ hitsounds = Dictionary[String, AudioStream]({
 "hit2": ExtResource("5_3v2ag"),
 "hit_pick": ExtResource("6_jej6c")
 })
+interact_state = SubResource("Resource_f1ej7")
 
 [node name="Pivot" type="Node3D" parent="." unique_id=396520076]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0.00330329, 0, -0.0010668)
@@ -691,6 +700,7 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("AtlasTexture_qhqgy")
+script = ExtResource("14_f1ej7")
 
 [node name="AudioListener3D" type="AudioListener3D" parent="." unique_id=1787971927]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.60668445, 0)

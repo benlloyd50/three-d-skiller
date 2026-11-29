@@ -2,9 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://bxh3uiulrwhj" path="res://art/Animals.png" id="1_yusho"]
 [ext_resource type="Texture2D" uid="uid://0ksn8eudym05" path="res://art/shadow.png" id="2_j5h1o"]
-[ext_resource type="Script" uid="uid://dj8ypp1fdj7xa" path="res://scripts/attackable.gd" id="3_p1sea"]
+[ext_resource type="Script" uid="uid://sv0oaglqm88r" path="res://scripts/interactable.gd" id="3_j5h1o"]
 [ext_resource type="AudioStream" uid="uid://cjfxkw3dahekp" path="res://audio/sheep.ogg" id="4_j5h1o"]
-[ext_resource type="Script" uid="uid://tlh3pagv418e" path="res://scripts/pettable.gd" id="4_p1sea"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_al25e"]
 atlas = ExtResource("1_yusho")
@@ -40,19 +39,16 @@ pixel_size = 0.25
 texture_filter = 0
 texture = ExtResource("2_j5h1o")
 
-[node name="pet collision" type="StaticBody3D" parent="Pivot" unique_id=1260696974 node_paths=PackedStringArray("despawn_on_death", "onhit_sound")]
+[node name="pet collision" type="StaticBody3D" parent="Pivot" unique_id=1260696974 node_paths=PackedStringArray("despawn_on_death", "onhit_sound", "onpet_sound")]
 transform = Transform3D(1.6666663, 0, 0, 0, 1.6666663, 0, 0, 0, 1.6666663, 0, 0, 0)
-script = ExtResource("3_p1sea")
+script = ExtResource("3_j5h1o")
 despawn_on_death = NodePath("../..")
 onhit_sound = NodePath("../../sheepsounds")
+onpet_sound = NodePath("../../sheepsounds")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Pivot/pet collision" unique_id=467967866]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11136648, 0)
 shape = SubResource("CylinderShape3D_l4o16")
-
-[node name="Pettable" type="Node" parent="Pivot" unique_id=750986394 node_paths=PackedStringArray("onpet_sound")]
-script = ExtResource("4_p1sea")
-onpet_sound = NodePath("../../sheepsounds")
 
 [node name="sheepsounds" type="AudioStreamPlayer3D" parent="." unique_id=1655953357]
 stream = SubResource("AudioStreamRandomizer_km8ha")

@@ -13,10 +13,7 @@ class_name Player extends CharacterBody3D
 @export var pickaxe: Texture2D
 @export var axe: Texture2D
 @export var hitsounds: Dictionary[String, AudioStream]
-
-var held_item: HeldItem = HeldItem.Hand
-
-enum HeldItem {Hand, Pickaxe, Axe}
+@export var interact_state = InteractionState.new()
 
 var jumping: bool = false
 var mouse_captured: bool = false
@@ -59,27 +56,27 @@ func _unhandled_input(event: InputEvent) -> void:
     if Input.is_action_just_pressed(&"exit"): get_tree().quit()
 
     if Input.is_key_pressed(KEY_1):
-        held_item = HeldItem.Hand
+        interact_state.held_item = InteractionState.HeldItem.Hand
         anim_player.play("idle")
     if Input.is_key_pressed(KEY_2):
-        held_item = HeldItem.Pickaxe
+        interact_state.held_item = InteractionState.HeldItem.Pickaxe
         anim_cancelable = false
         anim_player.play("pullout_pick")
     if Input.is_key_pressed(KEY_3):
-        held_item = HeldItem.Axe
+        interact_state.held_item = InteractionState.HeldItem.Axe
         anim_cancelable = false
         anim_player.play("pullout_axe")
 
 func _process(_delta: float) -> void:
-    _update_held_item(held_item)
+    _update_held_item(interact_state.held_item)
 
-func _update_held_item(new_item: HeldItem) -> void:
+func _update_held_item(new_item: InteractionState.HeldItem) -> void:
     match new_item:
-        HeldItem.Axe:
+        InteractionState.HeldItem.Axe:
             hand.texture = axe
-        HeldItem.Pickaxe:
+        InteractionState.HeldItem.Pickaxe:
             hand.texture = pickaxe
-        HeldItem.Hand:
+        InteractionState.HeldItem.Hand:
             hand.texture = empty_hands
 
 
@@ -92,29 +89,30 @@ func _physics_process(delta: float) -> void:
     _tilt_camera_with_move(delta)
     move_and_slide()
 
-    if Input.is_action_just_pressed(&"primary_action") && held_item == HeldItem.Pickaxe:
+    if Input.is_action_just_pressed(&"primary_action") && interact_state.held_item == InteractionState.HeldItem.Pickaxe:
         anim_player.play("raise_pick")
 
-    if Input.is_action_just_released(&"primary_action") && held_item == HeldItem.Pickaxe:
-        attack(delta, held_item)
+    if Input.is_action_just_released(&"primary_action") && interact_state.held_item == InteractionState.HeldItem.Pickaxe:
+        attack(delta, interact_state.held_item)
 
-    if Input.is_action_just_pressed(&"primary_action") && held_item == HeldItem.Axe:
+    if Input.is_action_just_pressed(&"primary_action") && interact_state.held_item == InteractionState.HeldItem.Axe:
         anim_player.play("raise_axe")
 
-    if Input.is_action_just_released(&"primary_action") && held_item == HeldItem.Axe:
-        attack(delta, held_item)
+    if Input.is_action_just_released(&"primary_action") && interact_state.held_item == InteractionState.HeldItem.Axe:
+        attack(delta, interact_state.held_item)
 
-func attack(_delta: float, held_item: HeldItem) -> void:
+
+func attack(_delta: float, held_item: InteractionState.HeldItem) -> void:
     if !anim_cancelable:
         print("action in progress")
         return
 
     var obj = hitcast.get_collider()
 
-    if held_item == HeldItem.Axe:
+    if held_item == InteractionState.HeldItem.Axe:
         anim_player.play("swing_axe")
         audio_player.stream = hitsounds["hit2"]
-    if held_item == HeldItem.Pickaxe:
+    if held_item == InteractionState.HeldItem.Pickaxe:
         anim_player.play("swing_pick")
         audio_player.stream = hitsounds["hit_pick"]
     audio_player.play()
@@ -122,9 +120,8 @@ func attack(_delta: float, held_item: HeldItem) -> void:
     if obj:
         anim_cancelable = false
         print("Hit a ", obj.name)
-        # send damage to the object and have it respond
-        if obj.has_method("ev_attack_hit"):
-            obj.ev_attack_hit(2)
+        if obj.has_method("ev_interact"):
+            obj.ev_interact(interact_state)
         else:
             print("The obj.name has no method to handle being hit.")
 

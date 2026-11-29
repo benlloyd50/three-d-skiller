@@ -1,8 +1,14 @@
 extends Node
 
+enum InteractType {PassiveAnimal, StaticBreakable}
+
+@export var interact_type: InteractType
 @export var health: int = 10;
+# the thing that should be destroyed upon death, the parent node
 @export var despawn_on_death: Node3D
 @export var onhit_sound: AudioStreamPlayer3D
+# no pet sound = not pettable
+@export var onpet_sound: AudioStreamPlayer3D
 
 signal attack_hit(damage: int)
 signal final_blow()
@@ -10,10 +16,21 @@ signal cleanup_after()
 
 var is_dead: bool = false
 
+var relationships: Dictionary[String, int]
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
     final_blow.connect(_on_final_blow)
     cleanup_after.connect(_on_cleanup_after)
+
+### Events
+func ev_interact(i: InteractionState) -> void:
+    match interact_type:
+        InteractType.PassiveAnimal:
+            ev_pet(i.name)
+        InteractType.StaticBreakable:
+            ev_attack_hit(i.damage)
+
 
 func ev_attack_hit(damage: int) -> void:
     if is_dead:
@@ -28,6 +45,18 @@ func ev_attack_hit(damage: int) -> void:
     if health <= 0:
         is_dead = true
         final_blow.emit()
+
+func ev_pet(who: String) -> void:
+    if !onpet_sound:
+        return
+
+    if relationships.has(who):
+        relationships[who] += 1
+    else:
+        relationships.set(who, 1)
+
+    onpet_sound.play()
+
 
 func _on_final_blow() -> void:
     # any other kill logic goes in this fn
