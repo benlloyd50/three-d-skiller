@@ -14,7 +14,7 @@
 [ext_resource type="AudioStream" uid="uid://blllfpusg3w10" path="res://audio/dirt2.ogg" id="9_f1ej7"]
 [ext_resource type="AudioStream" uid="uid://bhjvb0w4dxlsd" path="res://audio/dirt3.ogg" id="10_oprun"]
 [ext_resource type="AudioStream" uid="uid://dq7hbcxqdm1r1" path="res://audio/dirt4.ogg" id="11_a8ls1"]
-[ext_resource type="AudioStream" uid="uid://d0hwhupeqyvkr" path="res://audio/pullout_tool.ogg" id="13_f1ej7"]
+[ext_resource type="AudioStream" uid="uid://crcgamlnj82he" path="res://audio/pullout_tool_quiet.ogg" id="14_a8ls1"]
 [ext_resource type="Script" uid="uid://bug0axoeykngj" path="res://scripts/crosshair.gd" id="14_f1ej7"]
 
 [sub_resource type="Resource" id="Resource_f1ej7"]
@@ -42,7 +42,7 @@ stream_3/stream = ExtResource("11_a8ls1")
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_jej6c"]
 random_pitch = 1.0535436
 streams_count = 1
-stream_0/stream = ExtResource("13_f1ej7")
+stream_0/stream = ExtResource("14_a8ls1")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fulsm"]
 atlas = ExtResource("3_f1ej7")
