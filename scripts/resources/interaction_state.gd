@@ -6,5 +6,7 @@ extends Resource
 @export var name: String
 @export var held_item: HeldItem
 @export var is_feeling: bool
+# interactor's pos
+@export var pos: Vector3
 
 enum HeldItem {Hand, Pickaxe, Axe}

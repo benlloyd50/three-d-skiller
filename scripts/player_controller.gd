@@ -64,11 +64,13 @@ func _unhandled_input(event: InputEvent) -> void:
         anim_player.play("idle")
     if Input.is_key_pressed(KEY_2):
         feeling = false
+        last_felt_node = null
         interact_state.held_item = InteractionState.HeldItem.Pickaxe
         anim_cancelable = false
         anim_player.play("pullout_pick")
     if Input.is_key_pressed(KEY_3):
         feeling = false
+        last_felt_node = null
         interact_state.held_item = InteractionState.HeldItem.Axe
         anim_cancelable = false
         anim_player.play("pullout_axe")
@@ -126,8 +128,14 @@ func _update_held_item(new_item: InteractionState.HeldItem) -> void:
 
 
 func _physics_process(delta: float) -> void:
-    if Input.is_action_just_pressed(&"jump"): jumping = true
-    if mouse_captured: _handle_joypad_camera_rotation(delta)
+    interact_state.pos = position
+
+    if Input.is_action_just_pressed(&"jump"):
+        jumping = true
+
+    if mouse_captured:
+        _handle_joypad_camera_rotation(delta)
+
     velocity = _walk(delta) + _gravity(delta) + _jump(delta)
     if velocity != Vector3.ZERO:
         hand.transform.origin.y = bob_between(hand.transform.origin.y, BOB_Y_MIN, BOB_Y_MAX, 1, delta, "y")
